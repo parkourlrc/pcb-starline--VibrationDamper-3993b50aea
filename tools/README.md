@@ -22,24 +22,27 @@ Flashes the STM32G431 over **ST-Link** using connector **J4**.
 ### Usage
 
 ```powershell
-# from repo root — auto-picks newest .elf/.hex/.bin under firmware/
-.\tools\flash.cmd
-
-# explicit image
 .\tools\flash.cmd -Firmware firmware\stm32\build\VibrationDamper.elf
-
-# full erase, then program
 .\tools\flash.cmd -Firmware out.bin -Erase
-
-# reset only
 .\tools\flash.cmd -ResetOnly
 ```
 
-`.bin` files are written at `0x08000000`.
+`.bin` images program at `0x08000000`.
 
-If CLI is not on `PATH`:
+## `export_fab.ps1` — Gerber / drill / CPL
+
+Requires `kicad-cli` on PATH. Writes into `pcb/fabrication/gerber` and `assembly`.
 
 ```powershell
-$env:STM32_PROGRAMMER_CLI = "C:\Program Files\STMicroelectronics\STM32Cube\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe"
-.\tools\flash.cmd -Firmware path\to\app.elf
+.\tools\export_fab.ps1
 ```
+
+## `test_estimator_py.py` — estimator smoke test
+
+```powershell
+python .\tools\test_estimator_py.py
+```
+
+## `tag_release.ps1` — git tags `hw-a11` / `fw-0.1.0`
+
+Run on a clean committed tree (see [`docs/VERSION.md`](../docs/VERSION.md)).

@@ -4,103 +4,84 @@
   <img src="docs/images/electronic-vibration-damper.jpg" alt="Electronic Vibration Damper — Sensor → STM32 Controller → Electromagnetic Actuator" width="100%">
 </p>
 
-Active harmonic / vibration damper controller for CNC and similar machinery. The board senses motion with a 6-axis IMU and drives two linear actuators through H-bridge motor drivers under an STM32 MCU.
+Active harmonic / vibration damper controller for CNC spindles. An ICM-42688-P IMU estimates the dominant vibration harmonic; an STM32G431 drives two voice-coil actuators through DRV8874 H-bridges to cancel it (**IMU-only** in v1 — no CNC RPM sync).
 
-> **Status:** hardware prototype / reference design. Firmware is scaffolded but not implemented yet. Run ERC/DRC in KiCad before any fabrication.
+> **Status:** prototype stack ready — PCB **A11**, firmware **0.1.0** App scaffold (estimator/canceller/CLI). Run KiCad ERC/DRC before fab; generate CubeHAL and flash to hardware for bring-up.
 
 ## Features
 
 - **MCU:** STM32G431CBT6 (LQFP48)
 - **IMU:** ICM-42688-P over SPI (with INT1)
-- **Actuators:** dual DRV8874PWP H-bridges (DRV8876 pin-compatible at lower current)
-- **Power:** 12 V input → AP63203 3.3 V buck; TVS and fuse on the input rail
-- **I/O:** current sense ADC, nFAULT / SLEEP / DIR / PWM per channel, SWD + UART debug
-- **Board:** 100 × 65 mm, 2-layer KiCad design (A10 routed revision)
+- **Actuators:** dual DRV8874PWP H-bridges (PH/EN), ITRIP ≈ 4.8 A
+- **Power:** 12 V → fuse, SS54 reverse protect, TVS, AP63203 3.3 V buck
+- **Control:** TIM1 PWM, current ADC, UART CLI, SWD
+- **Board:** 100 × 65 mm, 2-layer KiCad (**A11**)
 
 ## Repository layout
 
 ```
 VibrationDamper/
 ├── pcb/
-│   ├── kicad/Harmonic_Damper_KiCad_A10_Routed/   # schematic, PCB, BOM, notes
-│   ├── fabrication/                             # gerbers / BOM / assembly (planned)
-│   └── docs/
-├── firmware/
-│   └── stm32/                                   # CubeMX-style tree (App / Core / Drivers)
-├── docs/images/                                 # README preview and docs assets
-└── tools/                                       # flash.ps1 / flash.cmd (ST-Link SWD)
+│   ├── kicad/Harmonic_Damper_KiCad_A10_Routed/   # A11 schematic/PCB
+│   └── fabrication/                             # BOM, checklists, Gerber drop zone
+├── firmware/stm32/                              # App + Platform + CubeMX .ioc
+├── docs/                                        # requirements, mechanics, bring-up, tuning
+└── tools/                                       # flash, export_fab, tests, tags
 ```
 
-## Hardware (KiCad)
+## Documentation
 
-Open the project in **KiCad 10** (or recent KiCad 8/9 with import):
+| Doc | Path |
+|-----|------|
+| Requirements v1 | [`docs/requirements-v1.md`](docs/requirements-v1.md) |
+| Mechanics / actuators | [`docs/mechanics-v1.md`](docs/mechanics-v1.md) |
+| Bring-up | [`docs/bringup.md`](docs/bringup.md) |
+| Tuning | [`docs/tuning.md`](docs/tuning.md) |
+| Spindle test | [`docs/spindle-test.md`](docs/spindle-test.md) |
+| Spectrum capture | [`docs/spectrum-capture.md`](docs/spectrum-capture.md) |
+| Versions / tags | [`docs/VERSION.md`](docs/VERSION.md) |
+| Backlog (задачи) | [`docs/BACKLOG.md`](docs/BACKLOG.md) |
+| Fab package | [`pcb/fabrication/README.md`](pcb/fabrication/README.md) |
+
+## Hardware (KiCad)
 
 ```
 pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/Harmonic_Damper.kicad_pro
 ```
 
-Then open **PCB Editor**. Press **B** to refill copper zones after opening.
+1. PCB Editor → **B** (refill zones).
+2. ERC + DRC — must be clean.
+3. `.\tools\export_fab.ps1` (needs `kicad-cli`) or manual Gerber/CPL into `pcb/fabrication/`.
+4. Order **2 oz** outer copper; use [`BOM_orderable.csv`](pcb/fabrication/bom/BOM_orderable.csv).
 
-| Document | Path |
-|---|---|
-| Board README / routing notes | [`pcb/kicad/.../README.md`](pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/README.md) |
-| Electrical corrections | [`CORRECTIONS.md`](pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/CORRECTIONS.md) |
-| Pin / net map | [`NETS.md`](pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/NETS.md) |
-| BOM | [`BOM.csv`](pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/BOM.csv) |
-
-### Control pin map (summary)
-
-| Function | MCU pin |
-|---|---|
-| ACT1 / ACT2 PWM | PA8 / PA9 (TIM1) |
-| ACT1 / ACT2 DIR | PB0 / PB1 |
-| ACT1 / ACT2 SLEEP | PB10 / PB11 |
-| ACT1 / ACT2 FAULT | PB12 / PB13 |
-| Current sense | PA0 / PA1 (ADC) |
-| IMU SPI | PA5–PA7, PB6 (+ PB5 INT1) |
-| SWD / UART | PA13–PA14 / PA2–PA3 |
-
-### Before fabrication
-
-1. Refill zones (**B**).
-2. Run **Inspect → Design Rules Checker** and clear all issues.
-3. For multi-amp actuator currents, prefer **2 oz** outer copper and validate thermal design (drivers, connectors, traces) with the real load.
-4. Trace widths used in the A10 layout: actuator outs **2.5 mm**, main 12 V **1.5–2.0 mm**, +3V3 **0.5–0.7 mm**, signals **0.20–0.25 mm**.
+Pin map: [`NETS.md`](pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/NETS.md).
 
 ## Firmware
 
-Target tree: `firmware/stm32/` (App, Core, Drivers, Middlewares). Application sources are not filled in yet.
+See [`firmware/stm32/README.md`](firmware/stm32/README.md).
 
-Planned responsibilities:
-
-- Read ICM-42688-P over SPI
-- Closed-loop / harmonic cancellation control
-- Dual-channel PWM + direction drive for DRV8874
-- Current monitoring and fault handling
-- SWD programming and UART diagnostics
-
-### Flashing (SWD / J4)
+- Open `VibrationDamper.ioc` in CubeMX → generate HAL into `Core/` / `Drivers/`.
+- Application code lives in `App/` (estimator, canceller, DRV8874, IMU, ADC, safety, CLI).
+- Host math check: `python tools/test_estimator_py.py`
 
 ```powershell
-.\tools\flash.cmd -Firmware path\to\VibrationDamper.elf
+.\tools\flash.cmd -Firmware firmware\stm32\build\VibrationDamper.elf
 ```
 
-See [`tools/README.md`](tools/README.md) for J4 pinout, ST-Link wiring, and options (`-Erase`, `-ResetOnly`).
+UART CLI (115200): `status | enable | disable | gain <x> | band <fmin> <fmax> | clear | save | help`
 
 ## Getting started
 
-1. Clone the repo.
-2. Open the KiCad project under `pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/`.
-3. Review `CORRECTIONS.md` and `NETS.md`.
-4. Run ERC/DRC locally before exporting Gerbers.
-5. Firmware: wait for App/Core sources, or start from an STM32CubeMX project for STM32G431CBT6 matching the pin map above.
-6. Flash with `.\tools\flash.cmd` once you have an `.elf` / `.hex` / `.bin`.
+1. Capture spindle spectrum → confirm 50–500 Hz band ([`spectrum-capture.md`](docs/spectrum-capture.md)).
+2. Finish KiCad DRC → order A11 boards.
+3. Build bracket + choose voice-coils ([`mechanics-v1.md`](docs/mechanics-v1.md)).
+4. CubeMX generate → build → flash → [`bringup.md`](docs/bringup.md).
+5. Tune on spindle ([`tuning.md`](docs/tuning.md), [`spindle-test.md`](docs/spindle-test.md)).
+6. After commit: `.\tools\tag_release.ps1` → tags `hw-a11`, `fw-0.1.0`.
 
 ## License
 
-This project is **open source** under the [MIT License](LICENSE).
-
-You are free to use, copy, modify, merge, publish, distribute, and sublicense the hardware designs, firmware, and documentation in this repository, provided the copyright notice and license text are included. See [`LICENSE`](LICENSE) for the full terms.
+MIT — see [`LICENSE`](LICENSE).
 
 ## Links
 
