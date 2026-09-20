@@ -1,0 +1,9 @@
+# KiCad local state, locks, and ad-hoc backups
+**/.history/
+**/~*.lck
+*.bak_*
+*.bak_*.kicad_pcb
+*.bak_*.kicad_prl
+
+# Local DRC reports generated during board iteration
+**/drc_*.json

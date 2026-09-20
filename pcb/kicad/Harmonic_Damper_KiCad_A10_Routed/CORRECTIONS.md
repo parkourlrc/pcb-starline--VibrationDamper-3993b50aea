@@ -43,3 +43,18 @@ The board is still a prototype/reference design. Run ERC/DRC in your KiCad insta
 - Widened thin tracks; removed shorting/crossing copper; re-routed actuator OUTs in safe channels (perpendicular leave, then to connectors).
 - HTSSOP signal pads aligned to official KiCad geometry (1.05×0.45 @ ±2.775).
 - Still expect some unconnected GND until zones are refilled in the GUI, and a few HTSSOP pad-pitch warnings — review DRC after **File → Revert** / reopen + **B**.
+
+# A14 hand-solder passive re-spacing
+
+- Kept J1–J5, U1–U5, L1, C1/C30/C40, D1/D2/F1 fixed.
+- Re-gridded SMD R/C/FB in input, buck, MCU, ACT1, ACT2, and IMU islands to ~3 mm centers for iron access.
+- Local copper endpoints near moved pads translated with the footprints (`tools/_handplace_passives.py`); backup `Harmonic_Damper.kicad_pcb.bak_pre_handplace`.
+- **Open in KiCad → B → DRC**; touch up any stretched/orphan tracks around larger moves (C7/C8/C11).
+
+# A15 compact board resize
+
+- Shrunk Edge.Cuts from **100×65** to **80×55 mm** `(100,50)–(180,105)`. The attempted 70×48 outline was too tight for courtyard-clean hand assembly.
+- Re-placed all 70 footprints into packed islands (drivers / MCU / buck / power / IMU).
+- Enabled `courtyards_overlap` as a DRC error and reached **0 courtyard/PTH component conflicts** (`drc_a15_overlap_final.json`).
+- Deleted free segments and vias — **full re-route required** in KiCad.
+- Backup: `Harmonic_Damper.kicad_pcb.bak_pre_compact`. Script: `tools/_compact_board.py`.
