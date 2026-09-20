@@ -37,6 +37,17 @@ Requires `kicad-cli` on PATH. Writes into `pcb/fabrication/gerber` and `assembly
 .\tools\export_fab.ps1
 ```
 
+## `export_pcb_preview.ps1` — HTML board preview (Cursor)
+
+Renders the PCB with **kicad-toolkit** (Node) to a self-contained HTML + SVG + `placement.json` for Simple Browser / agent screenshots. No KiCad plugin.
+
+```powershell
+.\tools\export_pcb_preview.ps1
+```
+
+Output: `pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/preview/board-preview.html`  
+Details: [`pcb-preview/README.md`](pcb-preview/README.md)
+
 ## `test_estimator_py.py` — estimator smoke test
 
 ```powershell

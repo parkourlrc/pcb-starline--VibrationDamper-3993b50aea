@@ -6,7 +6,7 @@
 
 Active harmonic / vibration damper controller for CNC spindles. An ICM-42688-P IMU estimates the dominant vibration harmonic; an STM32G431 drives two voice-coil actuators through DRV8874 H-bridges to cancel it (**IMU-only** in v1 — no CNC RPM sync).
 
-> **Status:** prototype stack ready — PCB **A11**, firmware **0.1.0** App scaffold (estimator/canceller/CLI). Run KiCad ERC/DRC before fab; generate CubeHAL and flash to hardware for bring-up.
+> **Status:** prototype stack ready — PCB **A12**, firmware **0.1.0** App scaffold (estimator/canceller/CLI). Run KiCad ERC/DRC before fab; generate CubeHAL and flash to hardware for bring-up.
 
 ## Features
 
@@ -15,7 +15,7 @@ Active harmonic / vibration damper controller for CNC spindles. An ICM-42688-P I
 - **Actuators:** dual DRV8874PWP H-bridges (PH/EN), ITRIP ≈ 4.8 A
 - **Power:** 12 V → fuse, SS54 reverse protect, TVS, AP63203 3.3 V buck
 - **Control:** TIM1 PWM, current ADC, UART CLI, SWD
-- **Board:** 100 × 65 mm, 2-layer KiCad (**A11**)
+- **Board:** 100 × 65 mm, 2-layer KiCad (**A12**)
 
 ## Repository layout
 

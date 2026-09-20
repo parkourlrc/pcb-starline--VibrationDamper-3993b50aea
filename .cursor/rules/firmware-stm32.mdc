@@ -1,0 +1,29 @@
+---
+description: STM32 VibrationDamper firmware — App vs Core, pin map, flash. Use when editing firmware/stm32, IMU/DRV/canceller code, CubeMX, or flashing.
+globs: firmware/**/*.{c,h,ioc,md,txt}
+alwaysApply: false
+---
+
+# Firmware conventions
+
+## Structure
+
+- Application: `firmware/stm32/App/` only (safe across Cube regenerations)
+- HAL glue: `firmware/stm32/Platform/` (`platform_stm32.c` after CubeMX)
+- Host tests: `Platform/Src/platform_host.c`, `tools/test_estimator_py.py`
+
+## Pins
+
+Follow `pcb/kicad/.../NETS.md` and `VibrationDamper.ioc`. Do not remap ACT/IMU/UART without updating PCB docs.
+
+## Algorithm v1
+
+- IMU-only f0 (Goertzel + PLL); one harmonic canceller
+- CLI: status/enable/disable/gain/band/clear/save
+- Drivers sleep until `enable`; fault → sleep
+
+## Flash
+
+```powershell
+.\tools\flash.cmd -Firmware path\to\VibrationDamper.elf
+```

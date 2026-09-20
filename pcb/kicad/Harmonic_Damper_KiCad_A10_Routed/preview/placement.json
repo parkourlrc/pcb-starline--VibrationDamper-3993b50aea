@@ -1,0 +1,638 @@
+{
+  "source": "pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/Harmonic_Damper.kicad_pcb",
+  "generatedAt": "2026-09-20T18:23:15.079Z",
+  "renderer": "kicad-toolkit/extensions PcbSvgRenderer",
+  "count": 70,
+  "footprints": [
+    {
+      "ref": "C1",
+      "libId": "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm",
+      "x": 128,
+      "y": 105,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C2",
+      "libId": "Capacitor_SMD:C_0805_2012Metric",
+      "x": 120.5,
+      "y": 100,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C3",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 124,
+      "y": 100,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C4",
+      "libId": "Capacitor_SMD:C_1206_3216Metric",
+      "x": 112.5,
+      "y": 89,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C5",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 120.5,
+      "y": 86,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C6",
+      "libId": "Capacitor_SMD:C_1206_3216Metric",
+      "x": 133,
+      "y": 86.5,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C7",
+      "libId": "Capacitor_SMD:C_1206_3216Metric",
+      "x": 137.5,
+      "y": 91,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C8",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 140,
+      "y": 89,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C9",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 149.5,
+      "y": 89.5,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C10",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 159,
+      "y": 91.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C11",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 161,
+      "y": 94.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C12",
+      "libId": "Capacitor_SMD:C_0805_2012Metric",
+      "x": 145.5,
+      "y": 91.5,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C13",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 154,
+      "y": 102,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C14",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 157,
+      "y": 102,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C15",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 161,
+      "y": 101,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C16",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 188,
+      "y": 100,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C17",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 191,
+      "y": 100,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C18",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 194,
+      "y": 100,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C30",
+      "libId": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "x": 109.5,
+      "y": 78,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C31",
+      "libId": "Capacitor_SMD:C_0805_2012Metric",
+      "x": 116.6,
+      "y": 74.8,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C32",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 114.2,
+      "y": 74.8,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C33",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 115,
+      "y": 72,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C34",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 117.2,
+      "y": 72,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C35",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 117.5,
+      "y": 57.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C36",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 117.5,
+      "y": 60.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C40",
+      "libId": "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm",
+      "x": 190.5,
+      "y": 54.5,
+      "rot": 180,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C41",
+      "libId": "Capacitor_SMD:C_0805_2012Metric",
+      "x": 183.4,
+      "y": 59.2,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C42",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 185.8,
+      "y": 59.2,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C43",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 185,
+      "y": 62,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C44",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 182.8,
+      "y": 62,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C45",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 182.5,
+      "y": 76.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "C46",
+      "libId": "Capacitor_SMD:C_0603_1608Metric",
+      "x": 182.5,
+      "y": 73.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "D1",
+      "libId": "Diode_SMD:D_SMB",
+      "x": 121,
+      "y": 105,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "D2",
+      "libId": "Diode_SMD:D_SMB",
+      "x": 109.55,
+      "y": 105,
+      "rot": 180,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "F1",
+      "libId": "Fuse:Fuse_1206_3216Metric",
+      "x": 115,
+      "y": 105,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "FB1",
+      "libId": "Inductor_SMD:L_0603_1608Metric",
+      "x": 151,
+      "y": 102,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "FB2",
+      "libId": "Inductor_SMD:L_0603_1608Metric",
+      "x": 183.5,
+      "y": 103.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "J1",
+      "libId": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+      "x": 105.5,
+      "y": 105,
+      "rot": 270,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "J2",
+      "libId": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+      "x": 105.5,
+      "y": 66,
+      "rot": 270,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "J3",
+      "libId": "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",
+      "x": 193.7,
+      "y": 66,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "J4",
+      "libId": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      "x": 167,
+      "y": 96,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "J5",
+      "libId": "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+      "x": 137,
+      "y": 110,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "L1",
+      "libId": "Inductor_SMD:L_6.3x6.3_H3",
+      "x": 127,
+      "y": 89,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R1",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 161,
+      "y": 98,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R2",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 161,
+      "y": 104,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R3",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 176.5,
+      "y": 101.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R4",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 176.5,
+      "y": 104.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R5",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 176.5,
+      "y": 107.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R6",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 186.5,
+      "y": 109,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R10",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 120.5,
+      "y": 57.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R11",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 114.5,
+      "y": 57.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R12",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 114.5,
+      "y": 60.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R13",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 120.5,
+      "y": 60.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R14",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 111.5,
+      "y": 60.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R15",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 111.5,
+      "y": 57.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R16",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 179.5,
+      "y": 76.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R17",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 185.5,
+      "y": 76.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R18",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 185.5,
+      "y": 73.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R19",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 179.5,
+      "y": 73.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R20",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 188.5,
+      "y": 73.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "R21",
+      "libId": "Resistor_SMD:R_0603_1608Metric",
+      "x": 188.5,
+      "y": 76.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "TP1",
+      "libId": "TestPoint:TestPoint_Pad_D1.5mm",
+      "x": 115,
+      "y": 111,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "TP2",
+      "libId": "TestPoint:TestPoint_Pad_D1.5mm",
+      "x": 143,
+      "y": 89,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "TP3",
+      "libId": "TestPoint:TestPoint_Pad_D1.5mm",
+      "x": 123.5,
+      "y": 60.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "TP4",
+      "libId": "TestPoint:TestPoint_Pad_D1.5mm",
+      "x": 176.5,
+      "y": 73.5,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "U1",
+      "libId": "Package_QFP:LQFP-48_7x7mm_P0.5mm",
+      "x": 153,
+      "y": 95,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "U2",
+      "libId": "Harmonic_Damper:ICM42688P_LGA14",
+      "x": 191,
+      "y": 106,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "U3",
+      "libId": "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.78x3.37mm_ThermalVias",
+      "x": 116.5,
+      "y": 67,
+      "rot": 90,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "U4",
+      "libId": "Package_SO:HTSSOP-16-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask2.78x3.37mm_ThermalVias",
+      "x": 182.5,
+      "y": 67,
+      "rot": 270,
+      "layer": "F.Cu",
+      "side": "front"
+    },
+    {
+      "ref": "U5",
+      "libId": "Package_TO_SOT_SMD:TSOT-23-6",
+      "x": 117,
+      "y": 89,
+      "rot": 0,
+      "layer": "F.Cu",
+      "side": "front"
+    }
+  ]
+}

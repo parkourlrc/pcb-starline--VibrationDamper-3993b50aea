@@ -1,0 +1,14 @@
+{
+  "name": "pcb-preview",
+  "version": "1.0.0",
+  "description": "HTML/SVG PCB preview for Cursor via kicad-toolkit",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "kicad-toolkit": "^1.3.6"
+  }
+}

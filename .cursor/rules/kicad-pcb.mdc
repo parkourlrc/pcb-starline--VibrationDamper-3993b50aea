@@ -1,0 +1,29 @@
+---
+description: KiCad schematic/PCB editing conventions for Harmonic Damper A11
+globs: pcb/**/*.{kicad_sch,kicad_pcb,kicad_pro,csv,md}
+alwaysApply: false
+---
+
+# KiCad / PCB edits
+
+## Source of truth
+
+- Project: `pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/Harmonic_Damper.kicad_pro`
+- Net expectations: `NET_CHECK.csv`, `NETS.md`
+- Orderable BOM: `pcb/fabrication/bom/BOM_orderable.csv`
+
+## When editing connectivity
+
+1. Keep pin labels consistent with `NET_CHECK.csv` (this board uses label-on-pin connectivity).
+2. After net changes, note that PCB pad nets and tracks may need matching updates.
+3. Never set RIPROPI back to 620R — use **1.37k** unless recalculating ITRIP with AIPROPI=450 µA/A.
+
+## Before claiming fab-ready
+
+1. Zones refilled (**B** in PCB editor)
+2. ERC + DRC clean
+3. Export via `kicad-cli` / `tools/export_fab.ps1` into `pcb/fabrication/`
+
+## Copper guidance
+
+Actuator outs ~2.5 mm; 12 V 1.5–2.0 mm; prefer **2 oz** outer copper on order.

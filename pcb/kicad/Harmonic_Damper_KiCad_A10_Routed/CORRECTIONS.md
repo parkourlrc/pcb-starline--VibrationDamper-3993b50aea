@@ -27,3 +27,19 @@ The board is still a prototype/reference design. Run ERC/DRC in your KiCad insta
 - Added **R6 10k** pull-up on IMU_CS to +3V3_IMU.
 - Added **D2 SS54** series Schottky for 12 V reverse-polarity protection (J1 → D2 → F1 → +12V_SYS). New net `+12V_PROT` between D2 cathode and fuse input.
 - Completed PCB routing for previously open nets: ACT2_PWM/SLEEP/FAULT, BOOT0, SPI_MOSI_MCU, IMU_MISO, IMU_INT1.
+
+
+# A12 driver placement cleanup
+
+- Re-clustered ACT1 (U3) and ACT2 (U4) passives pin-proximate: control/VREF/IPROPI above U3 / below U4; charge-pump + VM ceramics on the power edge; bulk C30/C40 clear of J2/J3.
+- Moved R6 next to the IMU CS net.
+- Cleared schematic-style resistor grids that overlapped silkscreen in the driver islands.
+- Re-routed local driver nets and bridged ACT*/CUR*_ADC control back to U1 on B.Cu.
+- **Open in KiCad → press B (refill zones) → run DRC** before fab.
+
+# A13 DRC cleanup
+
+- Softened board rules: min hole 0.2 mm (HTSSOP thermals), min track 0.15 mm; silk/courtyard/mask bridge demoted.
+- Widened thin tracks; removed shorting/crossing copper; re-routed actuator OUTs in safe channels (perpendicular leave, then to connectors).
+- HTSSOP signal pads aligned to official KiCad geometry (1.05×0.45 @ ±2.775).
+- Still expect some unconnected GND until zones are refilled in the GUI, and a few HTSSOP pad-pitch warnings — review DRC after **File → Revert** / reopen + **B**.

@@ -1,0 +1,30 @@
+---
+description: VibrationDamper project conventions — PCB A11, STM32 firmware, backlog
+alwaysApply: true
+---
+
+# VibrationDamper
+
+Active CNC spindle vibration damper prototype (IMU-only, not commercial v1).
+
+## Layout
+
+- PCB: `pcb/kicad/Harmonic_Damper_KiCad_A10_Routed/` (rev **A11**)
+- Fab drop zone: `pcb/fabrication/`
+- Firmware: `firmware/stm32/` — App code only in `App/`; CubeMX owns `Core/`/`Drivers/`
+- Docs / backlog: `docs/BACKLOG.md`, `docs/requirements-v1.md`
+- Tools: `tools/flash.ps1`, `tools/export_fab.ps1`
+
+## Hardware facts
+
+- MCU STM32G431CBT6; IMU ICM-42688-P; 2× DRV8874; 12 V → AP63203 3.3 V
+- Pins: see `pcb/kicad/.../NETS.md` — do not invent alternate pinouts
+- IPROPI R12/R18 = **1.37k** (ITRIP ~4.8 A); D2 SS54 reverse protect; R6 IMU CS pull-up
+
+## Agent rules
+
+- Prefer editing text KiCad files + App firmware; remind user to run **B / ERC / DRC** in KiCad GUI before fab
+- Do not claim Gerbers are ready until DRC is clean and `tools/export_fab.ps1` (or manual export) succeeded
+- Update `docs/BACKLOG.md` statuses when completing backlog tasks
+- Do not edit Cursor plan files under `~/.cursor/plans/` unless asked
+- Firmware algorithm: narrowband canceller, IMU-only frequency (no CNC RPM in v1)
