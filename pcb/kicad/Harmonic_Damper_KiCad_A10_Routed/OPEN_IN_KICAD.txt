@@ -1,0 +1,8 @@
+KiCad 8/9:
+1. Extract the entire ZIP to a normal folder.
+2. Open Harmonic_Damper.sch from that folder.
+3. KiCad will import the legacy schematic. If prompted, save it as Harmonic_Damper.kicad_sch.
+4. Keep Harmonic_Damper.lib, sym-lib-table, Harmonic_Damper.pretty and fp-lib-table in the same folder.
+
+The obsolete [eeschema/libraries] list was removed from Harmonic_Damper.pro to avoid the
+"Illegal entry found in project file symbol library list" warning.

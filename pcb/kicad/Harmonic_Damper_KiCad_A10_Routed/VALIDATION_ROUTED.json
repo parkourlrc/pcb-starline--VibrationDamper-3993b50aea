@@ -1,0 +1,17 @@
+{
+  "paren_balance": 0,
+  "nets": 48,
+  "segments": 422,
+  "vias": 123,
+  "routed_ok": 18,
+  "routed_total": 25,
+  "failed": [
+    "/ACT2_PWM",
+    "/ACT2_SLEEP",
+    "/ACT2_FAULT",
+    "/BOOT0",
+    "/SPI_MOSI_MCU",
+    "/IMU_MISO",
+    "/IMU_INT1"
+  ]
+}

@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "Harmonic_Damper")(type "Legacy")(uri "${KIPRJMOD}/Harmonic_Damper.lib")(options "")(descr "Local symbols"))
+)
