@@ -28,7 +28,7 @@ VibrationDamper/
 ├── firmware/
 │   └── stm32/                                   # CubeMX-style tree (App / Core / Drivers)
 ├── docs/images/                                 # README preview and docs assets
-└── tools/                                       # helper scripts (planned)
+└── tools/                                       # flash.ps1 / flash.cmd (ST-Link SWD)
 ```
 
 ## Hardware (KiCad)
@@ -79,6 +79,14 @@ Planned responsibilities:
 - Current monitoring and fault handling
 - SWD programming and UART diagnostics
 
+### Flashing (SWD / J4)
+
+```powershell
+.\tools\flash.cmd -Firmware path\to\VibrationDamper.elf
+```
+
+See [`tools/README.md`](tools/README.md) for J4 pinout, ST-Link wiring, and options (`-Erase`, `-ResetOnly`).
+
 ## Getting started
 
 1. Clone the repo.
@@ -86,10 +94,13 @@ Planned responsibilities:
 3. Review `CORRECTIONS.md` and `NETS.md`.
 4. Run ERC/DRC locally before exporting Gerbers.
 5. Firmware: wait for App/Core sources, or start from an STM32CubeMX project for STM32G431CBT6 matching the pin map above.
+6. Flash with `.\tools\flash.cmd` once you have an `.elf` / `.hex` / `.bin`.
 
 ## License
 
-License not specified yet. Contact the maintainer before redistributing or commercial use.
+This project is **open source** under the [MIT License](LICENSE).
+
+You are free to use, copy, modify, merge, publish, distribute, and sublicense the hardware designs, firmware, and documentation in this repository, provided the copyright notice and license text are included. See [`LICENSE`](LICENSE) for the full terms.
 
 ## Links
 

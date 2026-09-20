@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Harmonic Damper — блок-схема</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --line: #5b8def;
+      --power: #e8a838;
+      --gnd: #6b7280;
+      --mcu: #3d8bfd;
+      --imu: #34d399;
+      --drv: #f472b6;
+      --buck: #a78bfa;
+      --text: #e8eef7;
+      --muted: #94a3b8;
+      --wire: #7dd3fc;
+      --border: #2a3548;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      padding: 0.75rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .sw {
+      width: 12px; height: 12px; border-radius: 3px;
+      display: inline-block;
+    }
+    .wrap {
+      overflow: auto;
+      padding: 1.5rem;
+    }
+    svg {
+      display: block;
+      min-width: 1100px;
+      width: 100%;
+      height: auto;
+      background:
+        radial-gradient(circle at 1px 1px, #1e293b 1px, transparent 0) 0 0 / 20px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .box {
+      fill: var(--panel);
+      stroke-width: 2;
+      rx: 8;
+    }
+    .box.power { stroke: var(--power); }
+    .box.mcu { stroke: var(--mcu); }
+    .box.imu { stroke: var(--imu); }
+    .box.drv { stroke: var(--drv); }
+    .box.buck { stroke: var(--buck); }
+    .box.conn { stroke: var(--muted); }
+    .label-ref {
+      fill: var(--text);
+      font: 600 13px "Segoe UI", system-ui, sans-serif;
+    }
+    .label-val {
+      fill: var(--muted);
+      font: 11px "Segoe UI", system-ui, sans-serif;
+    }
+    .net {
+      fill: none;
+      stroke: var(--wire);
+      stroke-width: 1.75;
+    }
+    .net.pwr { stroke: var(--power); stroke-width: 2.5; }
+    .net.gnd { stroke: var(--gnd); stroke-width: 1.5; stroke-dasharray: 4 3; }
+    .net-lbl {
+      fill: var(--power);
+      font: 600 10px "Consolas", "Cascadia Mono", monospace;
+    }
+    .net-lbl.sig {
+      fill: var(--wire);
+    }
+    .pin {
+      fill: #cbd5e1;
+      font: 9px "Consolas", monospace;
+    }
+    .section {
+      fill: none;
+      stroke: var(--border);
+      stroke-width: 1;
+      stroke-dasharray: 6 4;
+      rx: 10;
+    }
+    .section-title {
+      fill: var(--muted);
+      font: 600 11px "Segoe UI", system-ui, sans-serif;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    footer {
+      padding: 1rem 1.5rem 2rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    table {
+      width: 100%;
+      max-width: 960px;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.4rem 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    code {
+      font-family: Consolas, monospace;
+      color: #93c5fd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Harmonic Damper — электрическая блок-схема</h1>
+      <p>По KiCad A11 · STM32G431 + ICM-42688-P + 2×DRV8874</p>
+    </div>
+    <p>Не замена KiCad schematic — обзор связности</p>
+  </header>
+
+  <div class="legend">
+    <span><i class="sw" style="background:var(--power)"></i> Питание 12 V / 3.3 V</span>
+    <span><i class="sw" style="background:var(--mcu)"></i> MCU</span>
+    <span><i class="sw" style="background:var(--imu)"></i> IMU</span>
+    <span><i class="sw" style="background:var(--drv)"></i> Драйвер актуатора</span>
+    <span><i class="sw" style="background:var(--buck)"></i> Buck</span>
+    <span><i class="sw" style="background:var(--wire)"></i> Сигналы</span>
+  </div>
+
+  <div class="wrap">
+    <svg viewBox="0 0 1180 780" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Блок-схема Harmonic Damper">
+      <!-- Power section -->
+      <rect class="section" x="20" y="20" width="1140" height="160" />
+      <text class="section-title" x="36" y="42">Power input &amp; 3.3 V rail</text>
+
+      <rect class="box conn" x="40" y="60" width="100" height="56" />
+      <text class="label-ref" x="58" y="85">J1</text>
+      <text class="label-val" x="58" y="102">12V INPUT</text>
+
+      <rect class="box power" x="180" y="60" width="90" height="56" />
+      <text class="label-ref" x="198" y="85">D2</text>
+      <text class="label-val" x="198" y="102">SS54</text>
+
+      <rect class="box power" x="300" y="60" width="80" height="56" />
+      <text class="label-ref" x="318" y="85">F1</text>
+      <text class="label-val" x="318" y="102">10A</text>
+
+      <rect class="box power" x="420" y="48" width="130" height="80" />
+      <text class="label-ref" x="438" y="75">+12V_SYS</text>
+      <text class="label-val" x="438" y="94">D1 SMBJ18A</text>
+      <text class="label-val" x="438" y="110">C1 1000µF + C2/C3</text>
+
+      <rect class="box buck" x="600" y="60" width="150" height="56" />
+      <text class="label-ref" x="618" y="85">U5 AP63203</text>
+      <text class="label-val" x="618" y="102">buck fixed 3.3V</text>
+
+      <rect class="box power" x="790" y="60" width="100" height="56" />
+      <text class="label-ref" x="808" y="85">L1</text>
+      <text class="label-val" x="808" y="102">3.9µH ≥3A</text>
+
+      <rect class="box power" x="930" y="48" width="140" height="80" />
+      <text class="label-ref" x="948" y="75">+3V3</text>
+      <text class="label-val" x="948" y="94">C6/C7 22µF</text>
+      <text class="label-val" x="948" y="110">C8 100nF</text>
+
+      <!-- Power wires -->
+      <path class="net pwr" d="M140 88 H180" />
+      <path class="net pwr" d="M270 88 H300" />
+      <path class="net pwr" d="M380 88 H420" />
+      <path class="net pwr" d="M550 88 H600" />
+      <path class="net pwr" d="M750 88 H790" />
+      <path class="net pwr" d="M890 88 H930" />
+      <text class="net-lbl" x="148" y="78">+12V</text>
+      <text class="net-lbl" x="555" y="78">VIN</text>
+      <text class="net-lbl" x="895" y="78">SW→VOUT</text>
+
+      <!-- 12V feed down to drivers -->
+      <path class="net pwr" d="M485 128 V210 H120 V280" />
+      <text class="net-lbl" x="130" y="200">+12V_SYS</text>
+
+      <!-- MCU section -->
+      <rect class="section" x="280" y="210" width="420" height="340" />
+      <text class="section-title" x="296" y="232">MCU &amp; debug</text>
+
+      <rect class="box mcu" x="340" y="260" width="280" height="200" />
+      <text class="label-ref" x="360" y="290">U1 STM32G431CBT6</text>
+      <text class="label-val" x="360" y="310">LQFP-48</text>
+      <text class="pin" x="360" y="335">PA8/9  ACT1/2_PWM</text>
+      <text class="pin" x="360" y="350">PB0/1  ACT1/2_DIR</text>
+      <text class="pin" x="360" y="365">PB10/11 SLEEP · PB12/13 FAULT</text>
+      <text class="pin" x="360" y="380">PA0/1  CUR1/2_ADC</text>
+      <text class="pin" x="360" y="395">PA5–7/PB6 SPI · PB5 INT1</text>
+      <text class="pin" x="360" y="410">PA13/14 SWD · PA2/3 UART</text>
+      <text class="pin" x="360" y="430">VDD=+3V3 · VDDA=+3V3_A</text>
+
+      <rect class="box conn" x="360" y="490" width="100" height="44" />
+      <text class="label-ref" x="378" y="510">J4 SWD</text>
+      <text class="label-val" x="378" y="524">1×6 header</text>
+
+      <rect class="box conn" x="500" y="490" width="100" height="44" />
+      <text class="label-ref" x="518" y="510">J5 UART</text>
+      <text class="label-val" x="518" y="524">1×4 header</text>
+
+      <path class="net" d="M410 460 V490" />
+      <path class="net" d="M550 460 V490" />
+
+      <!-- +3V3 to MCU -->
+      <path class="net pwr" d="M1000 128 V240 H620 V260" />
+      <text class="net-lbl" x="920" y="232">+3V3</text>
+
+      <!-- Analog filter -->
+      <rect class="box power" x="640" y="210" width="120" height="40" />
+      <text class="label-ref" x="652" y="228">FB1 → +3V3_A</text>
+      <text class="label-val" x="652" y="242">C13/C14</text>
+      <path class="net pwr" d="M1000 128 H760 V210" />
+
+      <!-- IMU section -->
+      <rect class="section" x="740" y="210" width="420" height="340" />
+      <text class="section-title" x="756" y="232">IMU SPI</text>
+
+      <rect class="box power" x="780" y="260" width="140" height="44" />
+      <text class="label-ref" x="798" y="280">FB2 → +3V3_IMU</text>
+      <text class="label-val" x="798" y="294">C16–C18</text>
+      <path class="net pwr" d="M1000 128 H850 V260" />
+
+      <rect class="box imu" x="780" y="330" width="200" height="120" />
+      <text class="label-ref" x="798" y="360">U2 ICM-42688-P</text>
+      <text class="label-val" x="798" y="378">LGA-14</text>
+      <text class="pin" x="798" y="400">SPI: SCK MOSI MISO CS</text>
+      <text class="pin" x="798" y="416">INT1 → PB5</text>
+      <text class="pin" x="798" y="432">R3–R5 22Ω · R6 10k PU</text>
+
+      <path class="net pwr" d="M850 304 V330" />
+
+      <!-- SPI bus MCU <-> IMU -->
+      <path class="net" d="M620 380 H780" />
+      <text class="net-lbl sig" x="660" y="372">SPI + INT1</text>
+
+      <!-- Driver 1 -->
+      <rect class="section" x="20" y="260" width="240" height="230" />
+      <text class="section-title" x="36" y="282">Actuator 1</text>
+
+      <rect class="box drv" x="40" y="300" width="200" height="110" />
+      <text class="label-ref" x="58" y="328">U3 DRV8874PWP</text>
+      <text class="label-val" x="58" y="346">HTSSOP-16</text>
+      <text class="pin" x="58" y="366">VREF · IPROPI R12 1.37k</text>
+      <text class="pin" x="58" y="382">ITRIP ≈ 4.8 A</text>
+      <text class="pin" x="58" y="398">C30–C36 local bypass</text>
+
+      <rect class="box conn" x="70" y="430" width="140" height="44" />
+      <text class="label-ref" x="88" y="450">J2 ACTUATOR 1</text>
+      <text class="label-val" x="88" y="464">OUT1 / OUT2</text>
+
+      <path class="net pwr" d="M120 280 V300" />
+      <path class="net" d="M140 410 V430" />
+      <path class="net" d="M340 320 H240 V355 H240" />
+      <path class="net" d="M240 355 H240" />
+      <path class="net" d="M340 320 H250" />
+      <text class="net-lbl sig" x="250" y="312">PWM DIR SLEEP</text>
+      <text class="net-lbl sig" x="250" y="326">FAULT IPROPI</text>
+
+      <!-- Driver 2 -->
+      <rect class="section" x="20" y="510" width="240" height="230" />
+      <text class="section-title" x="36" y="532">Actuator 2</text>
+
+      <rect class="box drv" x="40" y="550" width="200" height="110" />
+      <text class="label-ref" x="58" y="578">U4 DRV8874PWP</text>
+      <text class="label-val" x="58" y="596">HTSSOP-16</text>
+      <text class="pin" x="58" y="616">VREF · IPROPI R18 1.37k</text>
+      <text class="pin" x="58" y="632">ITRIP ≈ 4.8 A</text>
+      <text class="pin" x="58" y="648">C40–C46 local bypass</text>
+
+      <rect class="box conn" x="70" y="680" width="140" height="44" />
+      <text class="label-ref" x="88" y="700">J3 ACTUATOR 2</text>
+      <text class="label-val" x="88" y="714">OUT1 / OUT2</text>
+
+      <path class="net pwr" d="M120 280 V550" />
+      <path class="net" d="M140 660 V680" />
+      <path class="net" d="M340 400 H270 V605 H240" />
+      <text class="net-lbl sig" x="272" y="596">PWM DIR SLEEP</text>
+      <text class="net-lbl sig" x="272" y="610">FAULT IPROPI</text>
+
+      <!-- GND note -->
+      <text class="label-val" x="300" y="740">GND: общие зоны F.Cu / B.Cu · PGND драйверов · PowerPAD</text>
+      <text class="label-val" x="300" y="758">A11: D2 reverse protect · R6 CS pull-up · IPROPI 1.37k</text>
+    </svg>
+  </div>
+
+  <footer>
+    <strong>Ключевые цепи</strong>
+    <table>
+      <thead>
+        <tr><th>Net / сигнал</th><th>Связь</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>J1 → D2 → F1 → +12V_SYS</code></td><td>вход, reverse Schottky, предохранитель</td></tr>
+        <tr><td><code>+12V_SYS → U5 → L1 → +3V3</code></td><td>AP63203 buck</td></tr>
+        <tr><td><code>+3V3 → FB1 → +3V3_A</code></td><td>аналоговая / VDDA</td></tr>
+        <tr><td><code>+3V3 → FB2 → +3V3_IMU</code></td><td>питание IMU</td></tr>
+        <tr><td><code>SPI</code></td><td>PA5/6/7/PB6 ↔ U2 через R3–R5 22Ω, R6 10k на CS</td></tr>
+        <tr><td><code>ACT1</code></td><td>PA8, PB0, PB10, PB12, PA0 → U3 → J2</td></tr>
+        <tr><td><code>ACT2</code></td><td>PA9, PB1, PB11, PB13, PA1 → U4 → J3</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:1rem">Файл: <code>schematic.html</code> рядом с <code>Harmonic_Damper.kicad_sch</code>. Для полной схемы откройте проект в KiCad 10.</p>
+  </footer>
+</body>
+</html>
