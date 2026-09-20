@@ -7,10 +7,10 @@
 	(title_block
 		(title "Active Vibration Damper - STM32G431 + ICM42688 + 2x DRV8874")
 		(date "2026-09-18")
-		(rev "A0")
+		(rev "A11")
 		(company "Prototype reference design")
 		(comment 1 "12V input, 2-channel moving-magnet voice-coil drive")
-		(comment 2 "DRV8874 current limit ~4.8A/channel; DRV8876 can be fitted with lower limit")
+		(comment 2 "DRV8874 ITRIP~4.8A/ch (Ripro=1.37k, VREF=3.0V, AIPROPI=450uA/A); D2 reverse protect; R6 CS pull-up")
 		(comment 3 "Verify thermal design and actuator current before production")
 		(comment 4 "Generated for KiCad legacy import")
 	)
@@ -3101,6 +3101,121 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Harmonic_Damper:DIODE"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Value" "DIODE"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.524 1.524)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "DIODE_0_1"
+				(rectangle
+					(start -3.048 2.286)
+					(end 3.048 -2.286)
+					(stroke
+						(width 0.3048)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "DIODE_1_1"
+				(pin passive line
+					(at 0 6.35 270)
+					(length 3.81)
+					(name "K"
+						(effects
+							(font
+								(size 0.8636 0.8636)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -6.35 90)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 0.8636 0.8636)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 0.9652 0.9652)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Harmonic_Damper:TVS"
 			(pin_names
 				(offset 1.016)
@@ -3269,7 +3384,7 @@
 		)
 		(uuid "4574fa9a-07b7-424a-8ac1-ad17082fb0c2")
 	)
-	(text "CURRENT LIMIT (each channel): VREF ~{} 3.0V, RIPROPI=620R, AIPROPI~{1000uA/A} => ITRIP ~{} 4.8A"
+	(text "CURRENT LIMIT (each channel): VREF ~ 3.0V, RIPROPI=1.37k, AIPROPI=450uA/A => ITRIP ~ 4.8A"
 		(exclude_from_sim no)
 		(at 213.36 226.06 0)
 		(effects
@@ -3294,6 +3409,19 @@
 			(justify left bottom)
 		)
 		(uuid "4b3fd731-4772-408a-ac6d-66b74c9936ea")
+	)
+	(text "REVERSE POLARITY: D2 SS54 series Schottky (J1 -> D2 -> F1 -> +12V_SYS)"
+		(exclude_from_sim no)
+		(at 20.32 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.254)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "006a013f-b8f0-4795-bbd0-0e0373204d64")
 	)
 	(text "3. STM32G431 CONTROL"
 		(exclude_from_sim no)
@@ -3605,6 +3733,84 @@
 			(project "Harmonic_Damper"
 				(path "/948df831-c326-4bc1-beee-9c7221998988"
 					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Harmonic_Damper:DIODE")
+		(at 38.1 44.45 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00000000-0000-0000-0000-0000660000d2")
+		(property "Reference" "D2"
+			(at 38.1 39.370000000000005 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SS54"
+			(at 38.1 49.53 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SMB"
+			(at 38.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 38.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Reverse polarity series Schottky"
+			(at 38.1 44.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3cad5455-9951-4d60-a3f6-4b6ea1e75cd2")
+		)
+		(pin "2"
+			(uuid "0feb511c-8d43-40b5-a601-862f886714e5")
+		)
+		(instances
+			(project "Harmonic_Damper"
+				(path "/948df831-c326-4bc1-beee-9c7221998988"
+					(reference "D2")
 					(unit 1)
 				)
 			)
@@ -6227,6 +6433,84 @@
 		)
 	)
 	(symbol
+		(lib_id "Harmonic_Damper:R")
+		(at 332.74 165.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "00000000-0000-0000-0000-0000660000a6")
+		(property "Reference" "R6"
+			(at 332.74 168.148 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 332.74 162.052 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 332.74 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 332.74 165.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "IMU CS pull-up"
+			(at 332.74 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3ef8303b-dfcb-4323-b704-954d4393804f")
+		)
+		(pin "2"
+			(uuid "3c635e21-f9ca-468f-94b7-67b3286788c9")
+		)
+		(instances
+			(project "Harmonic_Damper"
+				(path "/948df831-c326-4bc1-beee-9c7221998988"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Harmonic_Damper:C")
 		(at 304.8 186.69 0)
 		(unit 1)
@@ -7306,7 +7590,7 @@
 				)
 			)
 		)
-		(property "Value" "620R 1%"
+		(property "Value" "1.37k 1%"
 			(at 17.78 182.372 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8596,7 +8880,7 @@
 				)
 			)
 		)
-		(property "Value" "620R 1%"
+		(property "Value" "1.37k 1%"
 			(at 17.78 250.952 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9700,7 +9984,7 @@
 		)
 		(uuid "c3530efb-0a01-4c0b-b22a-2142bdbe86b2")
 	)
-	(label "+12V_IN"
+	(label "+12V_PROT"
 		(at 43.18 44.45 0)
 		(effects
 			(font
@@ -9709,6 +9993,26 @@
 			(justify left bottom)
 		)
 		(uuid "8cdb2d2c-96b1-4a5c-9f8a-efdc7bed7cde")
+	)
+	(label "+12V_IN"
+		(at 31.75 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7cc90f72-75dc-43ab-b793-3002d8dc1c95")
+	)
+	(label "+12V_PROT"
+		(at 44.45 44.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6dcd577-8ae9-49bc-a0df-ef0e5db2b8f3")
 	)
 	(label "+12V_SYS"
 		(at 58.42 44.45 0)
@@ -10279,6 +10583,26 @@
 			(justify left bottom)
 		)
 		(uuid "50399cab-0a47-4710-81fe-a83a7c63c067")
+	)
+	(label "+3V3_IMU"
+		(at 332.74 158.75 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8fcd6076-250c-4c87-a237-a0951587f2db")
+	)
+	(label "IMU_CS"
+		(at 332.74 171.45 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8e6ef484-d453-4ed8-b295-b772512d9448")
 	)
 	(label "+12V_SYS"
 		(at 119.38 50.8 0)

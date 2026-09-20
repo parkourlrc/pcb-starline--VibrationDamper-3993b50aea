@@ -5,14 +5,16 @@ U3 U4,2,DRV8874PWP,6A peak H-bridge; DRV8876 pin-compatible at lower current
 U5,1,AP63203,Fixed 3.3V 2A buck
 F1,1,10A fuse,Choose fuse/holder for actual actuator current
 D1,1,SMBJ18A,TVS on 12V rail
+D2,1,SS54,Series Schottky reverse-polarity protection (SMB)
 L1,1,3.9uH >=3A,AP63203 recommended starting value
 FB1 FB2,2,600R@100MHz,Ferrite beads for analog/IMU rails
 R1,1,10k,NRST pull-up
 R2,1,100k,BOOT0 pull-down
 R3 R4 R5,3,22R,SPI series damping
+R6,1,10k,IMU CS pull-up to +3V3_IMU
 R10 R16,2,1k 1%,DRV VREF divider top
 R11 R17,2,10k 1%,DRV VREF divider bottom (~3.0V)
-R12 R18,2,620R 1%,IPROPI resistor -> ~4.8A trip with ~3.0V VREF
+R12 R18,2,1.37k 1%,IPROPI resistor -> ~4.8A trip @ VREF=3.0V AIPROPI=450uA/A
 R13 R19,2,0R,Current-sense ADC link
 R14 R20,2,20k,IMODE cycle-by-cycle / auto-retry
 R15 R21,2,10k,nFAULT pull-up

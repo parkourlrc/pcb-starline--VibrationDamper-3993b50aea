@@ -556,7 +556,7 @@ L Harmonic_Damper:R R12
 U 1 1 6600002F
 P 700 7300
 F 0 "R12" H 700 7180 50  0000 C CNN
-F 1 "620R 1%" H 700 7420 50  0000 C CNN
+F 1 "1.37k 1%" H 700 7420 50  0000 C CNN
 F 2 "Resistor_SMD:R_0603_1608Metric" H 700 7300 50  0001 C CNN
 F 3 "" H 700 7300 50  0001 C CNN
 	1    700 7300
@@ -734,7 +734,7 @@ L Harmonic_Damper:R R18
 U 1 1 6600003F
 P 700 10000
 F 0 "R18" H 700 9880 50  0000 C CNN
-F 1 "620R 1%" H 700 10120 50  0000 C CNN
+F 1 "1.37k 1%" H 700 10120 50  0000 C CNN
 F 2 "Resistor_SMD:R_0603_1608Metric" H 700 10000 50  0001 C CNN
 F 3 "" H 700 10000 50  0001 C CNN
 	1    700 10000
@@ -796,7 +796,7 @@ F 3 "" H 6900 10000 50  0001 C CNN
 	1    0    0    -1
 $EndComp
 Text Notes 8400 8900 0    50   ~ 12
-CURRENT LIMIT (each channel): VREF ~ 3.0V, RIPROPI=620R, AIPROPI~1000uA/A => ITRIP ~ 4.8A
+CURRENT LIMIT (each channel): VREF ~ 3.0V, RIPROPI=1.37k, AIPROPI=450uA/A => ITRIP ~ 4.8A
 Text Notes 8400 9200 0    50   ~ 12
 For DRV8876, reduce trip current to <=3A. For >~4A continuous, thermal design is critical.
 Text Notes 8400 9500 0    50   ~ 12

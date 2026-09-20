@@ -1,8 +1,13 @@
 {
-  "connected_symbol_pins": 213,
-  "pcb_pad_occurrences_checked": 239,
-  "pcb_mismatches": [],
-  "schematic_wire_count": 0,
-  "schematic_junction_count": 0,
-  "schematic_direct_label_count": 213
+  "revision": "A11",
+  "connected_symbol_pins_note": "A10 baseline 213; A11 adds R6 (2) and D2 (2)",
+  "fixes": [
+    "R12/R18 620R -> 1.37k (ITRIP~4.8A at AIPROPI=450uA/A)",
+    "R6 10k IMU_CS pull-up to +3V3_IMU",
+    "D2 SS54 series Schottky reverse protection; net +12V_PROT",
+    "Routed ACT2_PWM/SLEEP/FAULT, BOOT0, SPI_MOSI_MCU, IMU_MISO, IMU_INT1"
+  ],
+  "still_required": [
+    "Open in KiCad 10, refill zones (B), run ERC and DRC before fab"
+  ]
 }

@@ -1,26 +1,27 @@
-Net,OK,Pads,Expanded,Failure,Mode
-/+3V3,True,23,32027,,B-only
-/ACT1_PWM,True,2,84754,,fixed-2layer
-/ACT1_DIR,True,2,30112,,fixed-B
-/ACT1_SLEEP,True,2,27117,,fixed-B
-/ACT1_FAULT,True,3,50103,,fixed-B
-/ACT2_PWM,False,2,242082,"((180.225, 73.2), (160.5, 94.75))",failed
-/ACT2_DIR,True,2,45030,,fixed-B
-/ACT2_SLEEP,False,2,233717,"((181.525, 74.6), (160.5, 97.75))",failed
-/ACT2_FAULT,False,3,233721,"((182.175, 75.3), (168.8, 67.0))",failed
-/SWDIO,True,2,6774,,2-layer
-/SWCLK,True,2,6649,,2-layer
-/NRST,True,4,891,,2-layer
-/BOOT0,False,2,2,"('R2', '1', 'U1', '45')",failed
-/UART_TX,True,2,383,,2-layer
-/UART_RX,True,2,1507,,2-layer
-/SPI_SCK_MCU,True,2,5622,,2-layer
-/SPI_MOSI_MCU,False,2,2,"('R4', '1', 'U1', '15')",failed
-/IMU_CS_MCU,True,2,7685,,2-layer
-/IMU_MISO,False,2,231636,"('U2', '1', 'U1', '14')",failed
-/IMU_INT1,False,2,231663,"('U2', '4', 'U1', '42')",failed
-/IMU_SCK,True,2,63867,,2-layer
-/IMU_MOSI,True,2,50,,B-only
-/IMU_CS,True,2,54,,B-only
-/CUR1_ADC,True,3,64144,,2-layer
-/CUR2_ADC,True,3,11475,,2-layer
+Net,OK,Pads,Notes
+/+3V3,True,,
+/ACT1_PWM,True,,
+/ACT1_DIR,True,,
+/ACT1_SLEEP,True,,
+/ACT1_FAULT,True,,
+/ACT2_PWM,True,2,A11 B.Cu bridge
+/ACT2_DIR,True,,
+/ACT2_SLEEP,True,2,A11 B.Cu bridge
+/ACT2_FAULT,True,3,A11 B.Cu bridge
+/SWDIO,True,,
+/SWCLK,True,,
+/NRST,True,,
+/BOOT0,True,2,A11 routed
+/UART_TX,True,,
+/UART_RX,True,,
+/SPI_SCK_MCU,True,,
+/SPI_MOSI_MCU,True,2,A11 routed
+/IMU_CS_MCU,True,,
+/IMU_MISO,True,2,A11 routed
+/IMU_INT1,True,2,A11 routed
+/IMU_SCK,True,,
+/IMU_MOSI,True,,
+/IMU_CS,True,3,includes R6 pull-up
+/CUR1_ADC,True,,
+/CUR2_ADC,True,,
+/+12V_PROT,True,2,A11 D2-F1

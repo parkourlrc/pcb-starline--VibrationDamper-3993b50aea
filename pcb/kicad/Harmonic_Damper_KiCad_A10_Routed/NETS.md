@@ -16,7 +16,7 @@
 - SPI_SCK_MCU = PA5 -> 22R -> IMU_SCK
 - IMU_MISO = PA6 <- AP_SDO
 - SPI_MOSI_MCU = PA7 -> 22R -> IMU_MOSI
-- IMU_CS_MCU = PB6 -> 22R -> IMU_CS
+- IMU_CS_MCU = PB6 -> 22R -> IMU_CS (10k pull-up R6 to +3V3_IMU)
 - IMU_INT1 = PB5
 
 ## Debug

@@ -19,3 +19,11 @@ This revision fixes the accidental net merges created when the original legacy K
 The board is still a prototype/reference design. Run ERC/DRC in your KiCad installation before fabrication, and re-check the exact actuator current, thermal design, connector current ratings, and protection requirements.
 
 `NET_CHECK.csv` contains the expected net for every connected schematic pin. `VALIDATION.json` records the automated consistency check performed on this package.
+
+
+# A11 electrical fixes
+
+- Corrected IPROPI resistors R12/R18 from 620R to **1.37k 1%** so ITRIP ≈ 4.8 A with VREF≈3.0 V and AIPROPI=450 µA/A (DRV8874 datasheet). Prior note used wrong AIPROPI≈1000 µA/A.
+- Added **R6 10k** pull-up on IMU_CS to +3V3_IMU.
+- Added **D2 SS54** series Schottky for 12 V reverse-polarity protection (J1 → D2 → F1 → +12V_SYS). New net `+12V_PROT` between D2 cathode and fuse input.
+- Completed PCB routing for previously open nets: ACT2_PWM/SLEEP/FAULT, BOOT0, SPI_MOSI_MCU, IMU_MISO, IMU_INT1.
